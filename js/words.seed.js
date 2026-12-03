@@ -10,15 +10,27 @@
 // Pour ajouter un nouveau lot : ajouter les mots à la fin de WORDS_SEED (ids à la suite, `v` = nouveau numéro
 // de version, `dateAjout` = date du lot), puis passer VERSION_MOTS à ce numéro. Pour corriger le libellé
 // français d'un mot déjà distribué : ajouter une entrée à CORRECTIONS_MOTS (avec le nouveau `v`) ET modifier le
-// mot dans WORDS_SEED, puis passer VERSION_MOTS à ce numéro. Un mot sans `v` est de la version 1.
+// mot dans WORDS_SEED, puis passer VERSION_MOTS à ce numéro. Pour corriger le mot ANGLAIS : même chose avec
+// `champ: "motAnglais"` (le mot garde son identifiant, donc sa progression). Un mot sans `v` est de la version 1.
 
-export const VERSION_MOTS = 4;
+export const VERSION_MOTS = 5;
 
 // Corrections de libellés : appliquées sur un appareil seulement si le libellé actuel est EXACTEMENT `ancien`
 // (un mot modifié à la main par l'utilisateur n'est jamais touché).
 export const CORRECTIONS_MOTS = [
   { v: 2, motAnglais: "circle", ancien: "entourer", nouveau: "entourer (une réponse)" },
-  { v: 2, motAnglais: "ice cream", ancien: "glace", nouveau: "crème glacée" }
+  { v: 2, motAnglais: "ice cream", ancien: "glace", nouveau: "crème glacée" },
+  // v5 : les verbes des consignes de classe s'affichent avec « to » (la réponse sans « to » reste acceptée).
+  { v: 5, champ: "motAnglais", ancien: "read", nouveau: "to read" },
+  { v: 5, champ: "motAnglais", ancien: "look at", nouveau: "to look at" },
+  { v: 5, champ: "motAnglais", ancien: "answer", nouveau: "to answer" },
+  { v: 5, champ: "motAnglais", ancien: "complete", nouveau: "to complete" },
+  { v: 5, champ: "motAnglais", ancien: "write", nouveau: "to write" },
+  { v: 5, champ: "motAnglais", ancien: "circle", nouveau: "to circle" },
+  { v: 5, champ: "motAnglais", ancien: "watch", nouveau: "to watch" },
+  { v: 5, champ: "motAnglais", ancien: "listen to", nouveau: "to listen to" },
+  { v: 5, champ: "motAnglais", ancien: "underline", nouveau: "to underline" },
+  { v: 5, champ: "motAnglais", ancien: "match", nouveau: "to match" }
 ];
 
 export const WORDS_SEED = [
@@ -57,16 +69,16 @@ export const WORDS_SEED = [
   { id: 33, motAnglais: "ruler", traductionFrancais: "règle", dateAjout: "2026-09-18", statut: "non_teste" },
   { id: 34, motAnglais: "correction tape", traductionFrancais: "ruban correcteur (blanco)", dateAjout: "2026-09-18", statut: "non_teste" },
   { id: 35, motAnglais: "pencil case", traductionFrancais: "trousse", dateAjout: "2026-09-18", statut: "non_teste" },
-  { id: 36, motAnglais: "read", traductionFrancais: "lire", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 37, motAnglais: "look at", traductionFrancais: "regarder", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 38, motAnglais: "answer", traductionFrancais: "répondre", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 39, motAnglais: "complete", traductionFrancais: "compléter", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 40, motAnglais: "write", traductionFrancais: "écrire", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 41, motAnglais: "circle", traductionFrancais: "entourer (une réponse)", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 42, motAnglais: "watch", traductionFrancais: "observer / regarder", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 43, motAnglais: "listen to", traductionFrancais: "écouter", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 44, motAnglais: "underline", traductionFrancais: "souligner", dateAjout: "2026-09-19", statut: "non_teste" },
-  { id: 45, motAnglais: "match", traductionFrancais: "relier / associer", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 36, motAnglais: "to read", traductionFrancais: "lire", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 37, motAnglais: "to look at", traductionFrancais: "regarder", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 38, motAnglais: "to answer", traductionFrancais: "répondre", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 39, motAnglais: "to complete", traductionFrancais: "compléter", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 40, motAnglais: "to write", traductionFrancais: "écrire", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 41, motAnglais: "to circle", traductionFrancais: "entourer (une réponse)", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 42, motAnglais: "to watch", traductionFrancais: "observer / regarder", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 43, motAnglais: "to listen to", traductionFrancais: "écouter", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 44, motAnglais: "to underline", traductionFrancais: "souligner", dateAjout: "2026-09-19", statut: "non_teste" },
+  { id: 45, motAnglais: "to match", traductionFrancais: "relier / associer", dateAjout: "2026-09-19", statut: "non_teste" },
   { id: 46, motAnglais: "checked", traductionFrancais: "coché / vérifié", dateAjout: "2026-09-19", statut: "non_teste" },
   { id: 47, motAnglais: "zero", traductionFrancais: "zéro", dateAjout: "2026-09-20", statut: "non_teste" },
   { id: 48, motAnglais: "one", traductionFrancais: "un", dateAjout: "2026-09-20", statut: "non_teste" },
@@ -198,5 +210,29 @@ export const WORDS_SEED = [
   { id: 174, v: 4, motAnglais: "tie", traductionFrancais: "cravate", dateAjout: "2026-11-14", statut: "non_teste" },
   { id: 175, v: 4, motAnglais: "bow tie", traductionFrancais: "nœud papillon", dateAjout: "2026-11-14", statut: "non_teste" },
   { id: 176, v: 4, motAnglais: "shoes", traductionFrancais: "chaussures", dateAjout: "2026-11-14", statut: "non_teste" },
-  { id: 177, v: 4, motAnglais: "socks", traductionFrancais: "chaussettes", dateAjout: "2026-11-14", statut: "non_teste" }
+  { id: 177, v: 4, motAnglais: "socks", traductionFrancais: "chaussettes", dateAjout: "2026-11-14", statut: "non_teste" },
+  { id: 178, v: 5, motAnglais: "to wake up", traductionFrancais: "se réveiller", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 179, v: 5, motAnglais: "to get up", traductionFrancais: "se lever", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 180, v: 5, motAnglais: "to eat", traductionFrancais: "manger", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 181, v: 5, motAnglais: "to have breakfast", traductionFrancais: "prendre le petit déjeuner", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 182, v: 5, motAnglais: "to have a shower / to take a shower / to shower", traductionFrancais: "prendre une douche", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 183, v: 5, motAnglais: "to get dressed / to dress", traductionFrancais: "s'habiller", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 184, v: 5, motAnglais: "to brush my teeth", traductionFrancais: "se brosser les dents", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 185, v: 5, motAnglais: "to wash my face", traductionFrancais: "se laver le visage", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 186, v: 5, motAnglais: "to brush my hair", traductionFrancais: "se brosser les cheveux", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 187, v: 5, motAnglais: "to pack my bag", traductionFrancais: "faire son sac", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 188, v: 5, motAnglais: "to check my phone", traductionFrancais: "consulter son téléphone", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 189, v: 5, motAnglais: "to make my bed", traductionFrancais: "faire son lit", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 190, v: 5, motAnglais: "to leave home / to leave the house", traductionFrancais: "partir de la maison", dateAjout: "2026-12-01", statut: "non_teste" },
+  { id: 191, v: 5, motAnglais: "turkey", traductionFrancais: "dinde", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 192, v: 5, motAnglais: "corn", traductionFrancais: "maïs", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 193, v: 5, motAnglais: "pie", traductionFrancais: "tarte", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 194, v: 5, motAnglais: "pumpkin", traductionFrancais: "citrouille", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 195, v: 5, motAnglais: "feast", traductionFrancais: "festin", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 196, v: 5, motAnglais: "harvest", traductionFrancais: "récolte", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 197, v: 5, motAnglais: "thankful", traductionFrancais: "reconnaissant", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 198, v: 5, motAnglais: "potato", traductionFrancais: "patate", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 199, v: 5, motAnglais: "to thank", traductionFrancais: "remercier", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 200, v: 5, motAnglais: "to carve", traductionFrancais: "découper", dateAjout: "2026-12-03", statut: "non_teste" },
+  { id: 201, v: 5, motAnglais: "dinner", traductionFrancais: "dîner", dateAjout: "2026-12-03", statut: "non_teste" }
 ];

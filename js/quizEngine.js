@@ -69,12 +69,20 @@ function entrelacer(principaux, intercalaires) {
   return resultat.map((emplacement) => emplacement ?? principaux[suivant++]);
 }
 
+// Comparaison tolérante : on ne refuse jamais une réponse juste pour un détail qui n'aide pas à apprendre.
+//  - majuscules, ponctuation (? ! . ,), parenthèses et espaces en trop ignorés ;
+//  - apostrophe typographique du clavier iPhone (’) = apostrophe simple ;
+//  - « to » devant un verbe FACULTATIF : « to read » et « read » sont tous deux justes (décision §5.65) ;
+//  - possessifs interchangeables : « brush my teeth », « brush your teeth » et « brush one's teeth » se valent.
 function normaliser(texte) {
   return texte
     .trim()
     .toLowerCase()
-    .replace(/[?!.,]/g, "")
-    .replace(/\s+/g, " ");
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[?!.,()]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/^to /, "")
+    .replace(/\b(my|your|one's)\b/g, "_");
 }
 
 // Un mot peut avoir plusieurs formes acceptées : "good bye / bye" accepte les deux.

@@ -116,7 +116,9 @@ function motsFiltres() {
 
   mots = [...mots];
   if (etatLocal.tri === "alphabetique") {
-    mots.sort((a, b) => a.motAnglais.localeCompare(b.motAnglais));
+    // Le « to » d'un verbe ne compte pas pour le classement : « to write » se range à W, pas à T.
+    const cle = (mot) => mot.motAnglais.replace(/^to /i, "");
+    mots.sort((a, b) => cle(a).localeCompare(cle(b)));
   } else {
     // Chronologique = les jours les plus récents EN HAUT (décision §5.50) : l'enfant retrouve ses dernières
     // saisies sans descendre toute la liste. Au sein d'un même jour (un lot), l'ordre de saisie est conservé

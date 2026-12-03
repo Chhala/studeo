@@ -312,6 +312,17 @@ export function appliquerMiseAJourMots({ version, mots = [], corrections = [] })
 
   for (const c of corrections) {
     if (!c || !(c.v > locale)) continue;
+    // Correction du mot ANGLAIS (ex. « read » → « to read ») : le mot garde son identifiant, donc son statut et sa
+    // progression. Appliquée seulement si le libellé actuel est exactement `ancien`, et jamais si elle créerait un doublon.
+    if (c.champ === "motAnglais") {
+      const cible = typeof c.nouveau === "string" ? c.nouveau.trim() : "";
+      const motAnglais = cible && etat.mots.find((m) => m.motAnglais === c.ancien);
+      if (motAnglais && !motExiste(cible, motAnglais.traductionFrancais, motAnglais.id)) {
+        motAnglais.motAnglais = cible;
+        resultat.corriges += 1;
+      }
+      continue;
+    }
     const mot = etat.mots.find((m) => m.motAnglais === c.motAnglais && m.traductionFrancais === c.ancien);
     if (mot && typeof c.nouveau === "string" && c.nouveau.trim()) {
       mot.traductionFrancais = c.nouveau.trim();
